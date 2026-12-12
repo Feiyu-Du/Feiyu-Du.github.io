@@ -21,11 +21,9 @@
     <nav class="nav shell" aria-label="Project navigation">
       <a class="project-mark" href="#top" aria-label="Online TTM home">Online TTM</a>
       <div class="nav-links">
-        <a href="#overview">Overview</a>
         <a href="#demo">Demo</a>
-        <a href="#method">Method</a>
-        <a href="#dataset">Dataset</a>
-        <a href="#results">Results</a>
+        <a href="#overview">Overview</a>
+        <a href="#abstract">Abstract</a>
         <a href="#citation">Citation</a>
       </div>
     </nav>
@@ -50,10 +48,6 @@
         <a href="https://doi.org/10.1145/3767308.3836441" target="_blank" rel="noopener noreferrer">DOI</a>
         <a href="#demo">Demo</a>
         <a href="#citation">BibTeX</a>
-      </div>
-      <div class="summary" aria-label="Paper summary">
-        <p class="summary-lead">We reformulate egocentric Talk-to-Me detection from offline clip-level recognition into an online frame-level prediction problem, enabling moment-level reasoning about who is speaking to the camera wearer.</p>
-        <p>We introduce the Online TTM Dataset, a benchmark derived from Ego4D Social with 406 egocentric videos and approximately 900K frame-level annotations across four socially meaningful speaking states: background, self-talking, talking-to-others, and talking-to-me.</p>
       </div>
     </section>
 
@@ -88,83 +82,6 @@
         <article><strong>SELF</strong><span>Self-talking</span><p>The camera wearer is the current speaker.</p></article>
         <article><strong>TTO</strong><span>Talking-to-Others</span><p>A visible person speaks to someone other than the wearer.</p></article>
         <article class="state-primary"><strong>TTM</strong><span>Talking-to-Me</span><p>A visible person directly addresses the camera wearer.</p></article>
-      </div>
-    </section>
-
-    <section class="section section-tint" id="method">
-      <div class="shell">
-        <div class="section-heading">
-          <p class="eyebrow">Method</p>
-          <h2>Causal multimodal reasoning</h2>
-          <p>Person-centered visual evidence is aligned with acoustic and speech-semantic cues, fused across modalities, and modeled causally over time.</p>
-        </div>
-        <figure class="paper-figure method-figure">
-          <img src="assets/method.png" alt="Online TTM model with visual, audio and speech-semantic branches, cross-modal attention, and a causal temporal Transformer" width="1624" height="736">
-          <figcaption>Overview of the proposed online multimodal model for egocentric social speaking recognition.</figcaption>
-        </figure>
-        <div class="method-groups">
-          <article>
-            <h3>Person-centered vision</h3>
-            <ul>
-              <li>Facial appearance</li>
-              <li>Head representation</li>
-              <li>Mouth motion</li>
-              <li>Wearer-centered geometry</li>
-            </ul>
-          </article>
-          <article>
-            <h3>Audio and semantics</h3>
-            <ul>
-              <li>Frame-synchronous acoustic features</li>
-              <li>Whisper-derived speech semantics</li>
-              <li>Cross-modal attention</li>
-            </ul>
-          </article>
-          <article>
-            <h3>Online prediction</h3>
-            <ul>
-              <li>Causal temporal Transformer</li>
-              <li>Past-only context</li>
-              <li>Four-state frame prediction</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section shell" id="dataset">
-      <div class="section-heading">
-        <p class="eyebrow">Dataset</p>
-        <h2>Online TTM Dataset</h2>
-        <p>The dataset is derived from the Ego4D Social benchmark and reconstructs frame-level supervision while preserving socially meaningful speaking-state transitions.</p>
-      </div>
-      <div class="stat-grid dataset-stats">
-        <article><strong>406</strong><span>Videos</span></article>
-        <article><strong>885,866</strong><span>Annotated Frames</span></article>
-        <article><strong>4</strong><span>Speaking States</span></article>
-        <article><strong>32</strong><span>Past Context Length</span></article>
-      </div>
-      <p class="section-note">The project page does not provide a dataset download because no verified public release URL is currently available.</p>
-    </section>
-
-    <section class="section section-tint" id="results">
-      <div class="shell">
-        <div class="section-heading">
-          <p class="eyebrow">Results</p>
-          <h2>Accurate and efficient online prediction</h2>
-          <p>The proposed multimodal model leads the evaluated methods on both frame-level and segment-level TTM recognition while remaining compact.</p>
-        </div>
-        <div class="stat-grid result-stats">
-          <article><strong>75.5%</strong><span>TTM Frame-level F1</span></article>
-          <article><strong>79.8%</strong><span>TTM Segment mAP</span></article>
-          <article><strong>4.49</strong><span>ms/frame Model-only Latency</span></article>
-          <article><strong>5.876M</strong><span>Parameters</span></article>
-        </div>
-        <div class="qualitative" id="examples">
-          <p class="eyebrow">Online Social Interaction Examples</p>
-          <h3>Reasoning through changing social context</h3>
-          <p>The primary qualitative demonstration is the <a href="#demo">embedded ACM MM video</a>, which shows how online predictions evolve as speakers shift their attention among the wearer, themselves, and other people.</p>
-        </div>
       </div>
     </section>
 
