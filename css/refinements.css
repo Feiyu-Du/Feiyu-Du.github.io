@@ -84,6 +84,9 @@ body { overflow-x: hidden; }
 }
 .publication-content { min-width: 0; padding-top: .1rem; }
 .publication-content h3 { margin-bottom: .35rem; }
+#ttm-2026 h3 { font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.3; }
+#ttm-2026 .authors { font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
+#ttm-2026 .authors a { white-space: nowrap; }
 .publication-title-link { color: inherit; text-decoration: none; }
 .publication-title-link:hover { color: var(--blue); text-decoration: underline; }
 .publication-content .description { margin-top: .5rem; }
