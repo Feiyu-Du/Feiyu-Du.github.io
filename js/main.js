@@ -86,25 +86,27 @@ async function initPublications() {
   }
 }
 
-function newsHTML({text, links = []}) {
+function newsHTML({text, venue, links = []}) {
+  const format = part => venue
+    ? escapeHTML(part).replace(escapeHTML(venue), match => `<strong>${match}</strong>`)
+    : escapeHTML(part);
   let html = '';
   let cursor = 0;
-  for (const {text: label, url, venue} of links) {
+  for (const {text: label, url} of links) {
     const start = text.indexOf(label, cursor);
     if (start < 0 || !/^(https:\/\/|#)/.test(url)) continue;
     const target = url.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"';
-    const title = venue ? `<strong>${escapeHTML(label)}</strong>` : escapeHTML(label);
-    html += escapeHTML(text.slice(cursor, start));
-    html += `<a href="${escapeHTML(url)}"${target}>${title}</a>`;
+    html += format(text.slice(cursor, start));
+    html += `<a href="${escapeHTML(url)}"${target}>${escapeHTML(label)}</a>`;
     cursor = start + label.length;
   }
-  return html + escapeHTML(text.slice(cursor));
+  return html + format(text.slice(cursor));
 }
 
 async function initNews() {
   const list = document.querySelector('#news-list');
   try {
-    const news = await getJSON('data/news.json?v=news-links');
+    const news = await getJSON('data/news.json?v=news-venues');
     list.innerHTML = news.map(item => {
       const label = item.date.replace(/^([A-Z][a-z]{2}) /, '$1. ');
       return `<p class="news-item"><strong class="news-date">[${escapeHTML(label)}]</strong> ${newsHTML(item)}</p>`;
