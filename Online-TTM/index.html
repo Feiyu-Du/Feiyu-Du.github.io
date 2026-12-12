@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://feiyu-du.github.io/Online-TTM/">
   <meta property="og:image" content="https://feiyu-du.github.io/Online-TTM/assets/overview.png">
   <link rel="canonical" href="https://feiyu-du.github.io/Online-TTM/">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=demo-first">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -30,42 +30,34 @@
   </header>
 
   <main id="main">
-    <section class="hero shell" id="top">
-      <p class="venue-kicker">ACM Multimedia 2026</p>
-      <h1><span>Talking to Me or Someone Else?</span> Rethinking Talk-to-Me Detection in Egocentric Videos</h1>
-      <p class="authors">
-        <a href="https://feiyu-du.github.io/">Feiyu Du</a>,
-        <span>Xi He</span>,
-        <span>Jia Li</span>,
-        <a href="https://www.yapengtian.com/" target="_blank" rel="noopener noreferrer">Yapeng Tian</a>,
-        <span>Weili Wu</span>
-      </p>
-      <p class="affiliation">The University of Texas at Dallas</p>
-      <p class="venue">ACM Multimedia 2026 <span aria-hidden="true">·</span> Accepted</p>
-      <p class="acceptance">Acceptance Rate: 25%</p>
-      <div class="resource-links" aria-label="Paper resources">
-        <a href="https://arxiv.org/abs/2609.14118" target="_blank" rel="noopener noreferrer">arXiv</a>
-        <a href="https://doi.org/10.1145/3767308.3836441" target="_blank" rel="noopener noreferrer">DOI</a>
-        <a href="#demo">Demo</a>
-        <a href="#citation">BibTeX</a>
-      </div>
-    </section>
-
-    <section class="section demo-section" id="demo">
-      <div class="shell">
-        <div class="section-heading">
-          <p class="eyebrow">Demo</p>
-          <h2>Online social understanding in motion</h2>
-          <p>The ACM Multimedia 2026 demo presents the task, benchmark, multimodal model, and representative online predictions.</p>
+    <div class="paper-intro shell" id="top">
+      <header class="hero">
+        <h1><span>Talking to Me or Someone Else?</span> Rethinking Talk-to-Me Detection in Egocentric Videos</h1>
+        <p class="authors">
+          <a href="https://feiyu-du.github.io/">Feiyu Du</a>,
+          <span>Xi He</span>,
+          <span>Jia Li</span>,
+          <a href="https://www.yapengtian.com/" target="_blank" rel="noopener noreferrer">Yapeng Tian</a>,
+          <span>Weili Wu</span>
+        </p>
+        <p class="affiliation">The University of Texas at Dallas</p>
+        <p class="venue">ACM Multimedia 2026 · Accepted · 25% acceptance rate</p>
+        <div class="resource-links" aria-label="Paper resources">
+          <a href="https://arxiv.org/abs/2609.14118" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://doi.org/10.1145/3767308.3836441" target="_blank" rel="noopener noreferrer">DOI</a>
         </div>
+      </header>
+
+      <section class="demo-section" id="demo" aria-labelledby="demo-heading">
+        <h2 class="eyebrow" id="demo-heading">Demo</h2>
         <div class="video-frame">
-          <video controls playsinline preload="metadata">
+          <video width="1280" height="720" controls playsinline preload="metadata" aria-label="Online TTM paper demo">
             <source src="assets/demo.mp4" type="video/mp4">
             Your browser does not support HTML5 video. <a href="assets/demo.mp4">Open the demo video directly.</a>
           </video>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="section shell" id="overview">
       <div class="section-heading">
