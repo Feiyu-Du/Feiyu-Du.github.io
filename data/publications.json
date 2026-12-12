@@ -1,7 +1,6 @@
 [
   {
     "id": "ttm-2026", "year": 2026, "featured": true, "category": "multimodal",
-    "demo": "Online-TTM/assets/demo.mp4",
     "title": "Talking to Me or Someone Else? Rethinking Talk-to-Me Detection in Egocentric Videos",
     "authors": ["Feiyu Du", "Xi He", "Jia Li", "Yapeng Tian", "Weili Wu"],
     "venue": "ACM Multimedia (ACM MM)", "status": "Accepted",

@@ -11,10 +11,6 @@ body { overflow-x: hidden; }
   margin-bottom: 1.15rem;
 }
 .profile-links { gap: 0; }
-.project-spotlight { margin: 1rem 0 0; color: var(--muted); font-size: .9rem; }
-.publication-demo { margin-top: .65rem; }
-.publication-demo summary { width: fit-content; color: var(--blue); cursor: pointer; }
-.publication-demo video { display: block; width: 100%; height: auto; margin-top: .5rem; background: #111; }
 .profile-links a { font-size: .84rem; font-weight: 500; }
 .collaboration-note { margin: .8rem 0 0; color: #c62828; }
 .profile-links a + a::before {

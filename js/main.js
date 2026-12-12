@@ -46,10 +46,6 @@ function renderPublications(publications, filter = 'all') {
               : `<p class="venue">${escapeHTML(item.venue)}<span class="status ${statusClass(item.status)}">${escapeHTML(item.status)}</span></p>`}
             ${item.description ? `<p class="description">${escapeHTML(item.description)}</p>` : ''}
             ${Object.keys(item.links || {}).length ? `<div class="paper-links">${linksHTML(item.links)}</div>` : ''}
-            ${item.demo ? `<details class="publication-demo">
-              <summary>Watch demo</summary>
-              <video controls playsinline preload="none" width="1280" height="720" aria-label="Demo for ${escapeHTML(item.title)}" src="${escapeHTML(item.demo)}"></video>
-            </details>` : ''}
           </div>
         </article>`;
   const currentWorkHTML = currentWork.length
@@ -68,11 +64,6 @@ async function initPublications() {
   try {
     const publications = await getJSON('data/publications.json');
     renderPublications(publications);
-    document.querySelector('#publication-list').addEventListener('toggle', event => {
-      if (event.target.matches('.publication-demo') && !event.target.open) {
-        event.target.querySelector('video').pause();
-      }
-    }, true);
     document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
       document.querySelectorAll('.filter').forEach(item => { item.classList.remove('active'); item.setAttribute('aria-pressed', 'false'); });
       button.classList.add('active'); button.setAttribute('aria-pressed', 'true');
