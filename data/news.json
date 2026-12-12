@@ -1,29 +1,37 @@
 [
   {
     "date": "Dec 2026",
-    "venue": "2027 APS Global Physics Summit",
-    "text": "Our work “Path-Length-Aware Gradual Domain Adaptation via Edge-Budgeted Local Drift Control” was accepted as a poster at the 2027 APS Global Physics Summit!"
+    "text": "Our work “Path-Length-Aware Gradual Domain Adaptation via Edge-Budgeted Local Drift Control” was accepted as a poster at the 2027 APS Global Physics Summit!",
+    "links": [
+      {"text": "Path-Length-Aware Gradual Domain Adaptation via Edge-Budgeted Local Drift Control", "url": "#gradual-da-2027"},
+      {"text": "2027 APS Global Physics Summit", "url": "https://www.aps.org/events/2027/summit", "venue": true}
+    ]
   },
   {
     "date": "Sep 2026",
-    "venue": "NeurIPS 2026",
     "text": "Our paper “Do Joint Audio-Video Generation Models Understand Physics?” was accepted to NeurIPS 2026 (Evaluations & Datasets Track)! Congratulations to Zijun!",
-    "link": {
-      "text": "Do Joint Audio-Video Generation Models Understand Physics?",
-      "url": "https://zijuncui.com/AV-Phys/"
-    }
+    "links": [
+      {"text": "Do Joint Audio-Video Generation Models Understand Physics?", "url": "https://zijuncui.com/AV-Phys/"},
+      {"text": "NeurIPS 2026", "url": "https://neurips.cc/Conferences/2026", "venue": true},
+      {"text": "Evaluations & Datasets Track", "url": "https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets"},
+      {"text": "Zijun", "url": "https://zijuncui.com/"}
+    ]
   },
   {
     "date": "Sep 2026",
-    "text": "Started the Ph.D. program in Computer Science at The University of Texas at Dallas."
+    "text": "Started the Ph.D. program in Computer Science at The University of Texas at Dallas.",
+    "links": [
+      {"text": "Ph.D. program in Computer Science", "url": "https://academics.utdallas.edu/fact-sheets/ecs/phd-computer-science/"},
+      {"text": "The University of Texas at Dallas", "url": "https://utdallas.edu/"}
+    ]
   },
   {
     "date": "Aug 2026",
-    "venue": "ACM Multimedia 2026",
     "text": "Our paper “Talking to Me or Someone Else? Rethinking Talk-to-Me Detection in Egocentric Videos,” supervised by Prof. Yapeng Tian, was accepted to ACM Multimedia 2026 🎉🎉 (Acceptance rate: 25%).",
-    "link": {
-      "text": "Prof. Yapeng Tian",
-      "url": "https://www.yapengtian.com/"
-    }
+    "links": [
+      {"text": "Talking to Me or Someone Else? Rethinking Talk-to-Me Detection in Egocentric Videos", "url": "https://feiyu-du.github.io/Online-TTM/"},
+      {"text": "Prof. Yapeng Tian", "url": "https://www.yapengtian.com/"},
+      {"text": "ACM Multimedia 2026", "url": "https://2026.acmmm.org/", "venue": true}
+    ]
   }
 ]

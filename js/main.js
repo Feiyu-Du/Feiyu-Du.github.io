@@ -35,7 +35,7 @@ function renderPublications(publications, filter = 'all') {
   const publicationHTML = item => {
     const project = item.featured && item.links?.Project;
     return `
-        <article class="publication ${item.status === 'Under Review' ? 'is-under-review' : ''}">
+        <article id="${escapeHTML(item.id)}" class="publication ${item.status === 'Under Review' ? 'is-under-review' : ''}">
           ${project
             ? `<a class="publication-image" href="${escapeHTML(project)}" target="_blank" rel="noopener noreferrer" aria-label="Open project page: ${escapeHTML(item.title)}">`
             : '<div class="publication-image">'}<img src="${escapeHTML(item.image || 'assets/images/publications/paper-placeholder.svg')}" alt="${!item.image || item.image.includes('paper-placeholder') ? 'Paper figure pending' : `Figure from ${escapeHTML(item.title)}`}" width="480" height="300" loading="lazy">${project ? '</a>' : '</div>'}
@@ -70,26 +70,44 @@ async function initPublications() {
       button.classList.add('active'); button.setAttribute('aria-pressed', 'true');
       renderPublications(publications, button.dataset.filter);
     }));
+    // The list loads asynchronously, so a direct link may arrive before its target.
+    if (publications.some(item => '#' + item.id === location.hash)) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+    // Restore the full list before following a news link hidden by a topic filter.
+    document.querySelector('#news-list').addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link && !document.getElementById(link.hash.slice(1))) {
+        document.querySelector('.filter[data-filter="all"]').click();
+      }
+    });
   } catch (error) {
     document.querySelector('#publication-list').innerHTML = '<p>Publication data could not be loaded.</p>';
   }
 }
 
+function newsHTML({text, links = []}) {
+  let html = '';
+  let cursor = 0;
+  for (const {text: label, url, venue} of links) {
+    const start = text.indexOf(label, cursor);
+    if (start < 0 || !/^(https:\/\/|#)/.test(url)) continue;
+    const target = url.startsWith('#') ? '' : ' target="_blank" rel="noopener noreferrer"';
+    const title = venue ? `<strong>${escapeHTML(label)}</strong>` : escapeHTML(label);
+    html += escapeHTML(text.slice(cursor, start));
+    html += `<a href="${escapeHTML(url)}"${target}>${title}</a>`;
+    cursor = start + label.length;
+  }
+  return html + escapeHTML(text.slice(cursor));
+}
+
 async function initNews() {
   const list = document.querySelector('#news-list');
   try {
-    const news = await getJSON('data/news.json');
-    list.innerHTML = news.map(({date, text, link, venue}) => {
-      const format = part => venue
-        ? escapeHTML(part).replace(escapeHTML(venue), match => `<strong>${match}</strong>`)
-        : escapeHTML(part);
-      const start = link?.text ? text.indexOf(link.text) : -1;
-      const content = start < 0 ? format(text)
-        : format(text.slice(0, start))
-          + `<a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.text)}</a>`
-          + format(text.slice(start + link.text.length));
-      const label = date.replace(/^([A-Z][a-z]{2}) /, '$1. ');
-      return `<p class="news-item"><strong class="news-date">[${escapeHTML(label)}]</strong> ${content}</p>`;
+    const news = await getJSON('data/news.json?v=news-links');
+    list.innerHTML = news.map(item => {
+      const label = item.date.replace(/^([A-Z][a-z]{2}) /, '$1. ');
+      return `<p class="news-item"><strong class="news-date">[${escapeHTML(label)}]</strong> ${newsHTML(item)}</p>`;
     }).join('');
   } catch (error) { list.innerHTML = '<p>News data could not be loaded.</p>'; }
 }
