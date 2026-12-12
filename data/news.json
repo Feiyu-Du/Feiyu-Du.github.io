@@ -1,10 +1,12 @@
 [
   {
     "date": "Dec 2026",
+    "venue": "2027 APS Global Physics Summit",
     "text": "Our work “Path-Length-Aware Gradual Domain Adaptation via Edge-Budgeted Local Drift Control” was accepted as a poster at the 2027 APS Global Physics Summit!"
   },
   {
     "date": "Sep 2026",
+    "venue": "NeurIPS 2026",
     "text": "Our paper “Do Joint Audio-Video Generation Models Understand Physics?” was accepted to NeurIPS 2026 (Evaluations & Datasets Track)! Congratulations to Zijun!",
     "link": {
       "text": "Do Joint Audio-Video Generation Models Understand Physics?",
@@ -17,6 +19,7 @@
   },
   {
     "date": "Aug 2026",
+    "venue": "ACM Multimedia 2026",
     "text": "Our paper “Talking to Me or Someone Else? Rethinking Talk-to-Me Detection in Egocentric Videos,” supervised by Prof. Yapeng Tian, was accepted to ACM Multimedia 2026 🎉🎉 (Acceptance rate: 25%).",
     "link": {
       "text": "Prof. Yapeng Tian",

@@ -15,8 +15,8 @@
   <link rel="canonical" href="https://feiyu-du.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/refinements.css?v=project-link">
-  <script src="js/main.js?v=aps-2027" defer></script>
+  <link rel="stylesheet" href="css/refinements.css?v=scroll-news">
+  <script src="js/main.js?v=scroll-news" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,9 +51,8 @@
     </section>
 
     <section class="section wrap" id="news">
-      <div class="section-heading"><p class="section-index">01</p><h2>News</h2></div>
-      <div id="news-list" class="news-list" aria-live="polite"><p class="loading">Loading news…</p></div>
-      <button id="news-more" class="text-button" hidden>Show more</button>
+      <div class="section-heading"><p class="section-index">01</p><h2 id="news-heading">News</h2></div>
+      <div id="news-list" class="news-list" role="region" aria-labelledby="news-heading" tabindex="0" aria-live="polite"><p class="loading">Loading news…</p></div>
     </section>
 
     <section class="section wrap" id="publications">

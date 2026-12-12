@@ -76,24 +76,22 @@ async function initPublications() {
 }
 
 async function initNews() {
+  const list = document.querySelector('#news-list');
   try {
     const news = await getJSON('data/news.json');
-    const list = document.querySelector('#news-list');
-    const button = document.querySelector('#news-more');
-    let expanded = false;
-    const paint = () => {
-      list.innerHTML = (expanded ? news : news.slice(0, 5)).map(item => {
-        let content = escapeHTML(item.text);
-        if (item.link && item.text.includes(item.link.text)) {
-          const [before, ...after] = item.text.split(item.link.text);
-          content = `${escapeHTML(before)}<a href="${escapeHTML(item.link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.link.text)}</a>${escapeHTML(after.join(item.link.text))}`;
-        }
-        return `<article class="news-item"><time class="news-date">${escapeHTML(item.date)}</time><p>${content}</p></article>`;
-      }).join('');
-      if (news.length > 5) { button.hidden = false; button.textContent = expanded ? 'Show less' : 'Show more'; }
-    };
-    button.addEventListener('click', () => { expanded = !expanded; paint(); }); paint();
-  } catch (error) { document.querySelector('#news-list').innerHTML = '<p>News data could not be loaded.</p>'; }
+    list.innerHTML = news.map(({date, text, link, venue}) => {
+      const format = part => venue
+        ? escapeHTML(part).replace(escapeHTML(venue), match => `<strong>${match}</strong>`)
+        : escapeHTML(part);
+      const start = link?.text ? text.indexOf(link.text) : -1;
+      const content = start < 0 ? format(text)
+        : format(text.slice(0, start))
+          + `<a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.text)}</a>`
+          + format(text.slice(start + link.text.length));
+      const label = date.replace(/^([A-Z][a-z]{2}) /, '$1. ');
+      return `<p class="news-item"><strong class="news-date">[${escapeHTML(label)}]</strong> ${content}</p>`;
+    }).join('');
+  } catch (error) { list.innerHTML = '<p>News data could not be loaded.</p>'; }
 }
 
 function initUI() {

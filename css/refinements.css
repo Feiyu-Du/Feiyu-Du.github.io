@@ -85,6 +85,52 @@ body { overflow-x: hidden; }
 .publication-content .description { margin-top: .5rem; }
 .publication.is-under-review .publication-image { opacity: .72; }
 
+#news { padding-block: clamp(2.25rem, 4vw, 3.25rem); }
+#news .section-heading { margin-bottom: .875rem; }
+.news-list {
+  max-width: none;
+  max-height: 8.5rem;
+  padding-inline-end: 1rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #a1a6ab transparent;
+}
+.news-list:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 5px;
+}
+.news-item {
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  font-size: .9375rem;
+  line-height: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.news-item + .news-item { margin-top: .5rem; }
+.news-date { font-size: inherit; color: inherit; white-space: nowrap; }
+.news-item a { text-decoration: none; }
+.news-item a:is(:hover, :focus-visible) { text-decoration: underline; }
+@supports selector(::-webkit-scrollbar) {
+  .news-list { scrollbar-width: auto; scrollbar-color: auto; }
+  .news-list::-webkit-scrollbar { width: 10px; }
+  .news-list::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: #b2b6ba;
+    background-clip: padding-box;
+  }
+  .news-list::-webkit-scrollbar-thumb:hover { background-color: #858b92; }
+}
+@media screen and (max-width: 760px) {
+  .news-list { max-height: 12.5rem; padding-inline-end: .625rem; }
+}
+@media print {
+  .news-list { max-height: none; overflow: visible; padding: 0; }
+}
+
 @media (max-width: 760px) {
   .wrap { width: calc(100vw - 30px); max-width: calc(100vw - 30px); }
   .intro h1 { font-size: 1.8rem; }
