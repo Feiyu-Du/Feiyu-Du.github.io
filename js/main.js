@@ -12,26 +12,26 @@ async function getJSON(path) {
 }
 
 function renderPublications(publications, filter = 'all') {
-  // Explicit current-work display order; target venue years are not publication dates.
+  // Preserve the curated 2026 order, including submissions with future target years.
   const currentWorkOrder = [
     'msiu-bench-2026',
     'ttm-2026',
     'physics-2026',
-    'gradual-da-2026',
     'representation-reuse-2026',
     'feature-interactions-2027',
     'calibration-2027'
   ];
-  const matching = publications
-    .filter(item => filter === 'all' || item.category === filter)
-    .map((item, index) => ({ item, index }));
+  const matching = publications.filter(item => filter === 'all' || item.category === filter);
   const currentWork = currentWorkOrder
-    .map(id => matching.find(entry => entry.item.id === id)?.item)
+    .map(id => matching.find(item => item.id === id))
     .filter(Boolean);
-  const published = matching
-    .filter(entry => !currentWorkOrder.includes(entry.item.id))
-    .sort((a, b) => b.item.year - a.item.year || a.index - b.index)
-    .map(entry => entry.item);
+  const groups = new Map();
+  if (currentWork.length) groups.set(2026, currentWork);
+  for (const item of matching) {
+    if (currentWorkOrder.includes(item.id)) continue;
+    if (!groups.has(item.year)) groups.set(item.year, []);
+    groups.get(item.year).push(item);
+  }
   const publicationHTML = item => {
     const project = item.featured && item.links?.Project;
     return `
@@ -52,16 +52,13 @@ function renderPublications(publications, filter = 'all') {
           </div>
         </article>`;
   };
-  const currentWorkHTML = currentWork.length
-    ? `<section class="year-group" aria-labelledby="year-2026"><h3 id="year-2026">2026</h3><div>${currentWork.map(publicationHTML).join('')}</div></section>`
-    : '';
-  const years = [...new Set(published.map(item => item.year))];
-  const publishedHTML = years.map(year => `
+  const years = [...groups.keys()].sort((a, b) => b - a);
+  const html = years.map(year => `
       <section class="year-group" aria-labelledby="year-${year}">
       <h3 id="year-${year}">${year}</h3>
-      <div>${published.filter(item => item.year === year).map(publicationHTML).join('')}</div>
+      <div>${groups.get(year).map(publicationHTML).join('')}</div>
       </section>`).join('');
-  document.querySelector('#publication-list').innerHTML = currentWorkHTML + publishedHTML || '<p>No publications in this category.</p>';
+  document.querySelector('#publication-list').innerHTML = html || '<p>No publications in this category.</p>';
 }
 
 async function initPublications() {

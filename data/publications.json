@@ -26,9 +26,9 @@
     "authors": ["Xi He", "Feiyu Du"], "venue": "AAAI 2027 submission", "status": "Under Review", "image": "assets/images/publications/feature-interactions.png", "links": {}
   },
   {
-    "id": "gradual-da-2026", "year": 2026, "category": "transfer",
+    "id": "gradual-da-2027", "year": 2027, "category": "transfer",
     "title": "Path-Length-Aware Gradual Domain Adaptation via Edge-Budgeted Local Drift Control",
-    "authors": ["Xi He", "Feiyu Du", "Xiaohan Yu", "Weili Wu"], "venue": "NeurIPS 2026 submission", "status": "Under Review", "image": "assets/images/publications/path-length-gda.png", "links": {}
+    "authors": ["Xi He", "Feiyu Du", "Xiaohan Yu", "Weili Wu"], "venue": "APS Global Physics Summit, 2027", "status": "Accepted", "image": "assets/images/publications/path-length-gda.png", "links": {}
   },
   {
     "id": "representation-reuse-2026", "year": 2026, "category": "quantum",
