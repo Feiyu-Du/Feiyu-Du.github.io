@@ -1,5 +1,13 @@
 [
   {
+    "id": "msiu-bench-2026", "year": 2026, "featured": true, "category": "multimodal",
+    "title": "MSIU-Bench: Evaluating and Improving Multimodal Social Interaction Understanding in Multimodal LLMs",
+    "authors": ["Feiyu Du", "Xi He", "Xinpeng Li", "Shijian Deng", "Yapeng Tian", "Weili Wu"],
+    "venue": "arXiv:2611.40245", "status": "Preprint",
+    "description": "Across 4,260 video clips and 24 tasks, MSIU-Bench tests whether multimodal models can track who is speaking, who is being addressed, and how those roles change.",
+    "image": "assets/images/publications/msiu-bench.png", "links": {"Project": "https://msiu-bench.lucky-basil-9905.chatgpt.site", "arXiv": "https://arxiv.org/abs/2611.40245"}
+  },
+  {
     "id": "ttm-2026", "year": 2026, "featured": true, "category": "multimodal",
     "title": "Talking to Me or Someone Else? Rethinking Talk-to-Me Detection in Egocentric Videos",
     "authors": ["Feiyu Du", "Xi He", "Jia Li", "Yapeng Tian", "Weili Wu"],
