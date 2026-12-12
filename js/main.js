@@ -1,10 +1,7 @@
 const OWN_NAME = 'Feiyu Du';
 
 const escapeHTML = (value = '') => String(value).replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
-const authorHTML = (authors, links = {}) => authors.map(name => {
-  const label = name === OWN_NAME ? `<strong>${escapeHTML(name)}</strong>` : escapeHTML(name);
-  return links[name] ? `<a href="${escapeHTML(links[name])}" target="_blank" rel="noopener noreferrer">${label}</a>` : label;
-}).join(', ');
+const authorHTML = authors => authors.map(name => name === OWN_NAME ? `<strong>${escapeHTML(name)}</strong>` : escapeHTML(name)).join(', ');
 const statusClass = status => status === 'Under Review' ? 'under-review' : '';
 const linksHTML = links => Object.entries(links || {}).map(([label, url]) => `<a href="${escapeHTML(url)}" target="_blank" rel="noopener">${escapeHTML(label)}</a>`).join('');
 
@@ -35,7 +32,7 @@ function renderPublications(publications, filter = 'all') {
     .sort((a, b) => b.item.year - a.item.year || a.index - b.index)
     .map(entry => entry.item);
   const publicationHTML = item => `
-        <article id="${escapeHTML(item.id)}" class="publication ${item.status === 'Under Review' ? 'is-under-review' : ''}">
+        <article class="publication ${item.status === 'Under Review' ? 'is-under-review' : ''}">
           ${item.id === 'ttm-2026' && item.links?.Project
             ? `<a class="publication-image" href="${escapeHTML(item.links.Project)}" target="_blank" rel="noopener noreferrer" aria-label="Open project page: ${escapeHTML(item.title)}">`
             : '<div class="publication-image">'}<img src="${escapeHTML(item.image || 'assets/images/publications/paper-placeholder.svg')}" alt="${!item.image || item.image.includes('paper-placeholder') ? 'Paper figure pending' : `Figure from ${escapeHTML(item.title)}`}" width="480" height="300" loading="lazy">${item.id === 'ttm-2026' && item.links?.Project ? '</a>' : '</div>'}
@@ -43,7 +40,7 @@ function renderPublications(publications, filter = 'all') {
             <h3>${item.id === 'ttm-2026' && item.links?.Project
               ? `<a class="publication-title-link" href="${escapeHTML(item.links.Project)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.title)}</a>`
               : escapeHTML(item.title)}</h3>
-            <p class="authors">${authorHTML(item.authors, item.authorLinks)}</p>
+            <p class="authors">${authorHTML(item.authors)}</p>
             ${item.status === 'Under Review'
               ? '<p class="venue"><span class="status under-review">Under Review</span></p>'
               : `<p class="venue">${escapeHTML(item.venue)}<span class="status ${statusClass(item.status)}">${escapeHTML(item.status)}</span></p>`}
