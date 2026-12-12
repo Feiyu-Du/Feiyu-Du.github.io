@@ -36,7 +36,7 @@ a:hover { color: var(--blue-dark); }
 .nav-links a { color: #404a55; font-size: .82rem; font-weight: 550; text-decoration: none; }
 .nav-links a:hover { color: var(--blue); }
 
-.paper-intro { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); padding-block: clamp(2rem, 5vw, 4rem); }
+.paper-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-block: 2rem; text-align: center; }
 .venue-kicker, .eyebrow { margin: 0 0 .75rem; color: var(--blue); font-size: .75rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
 .hero h1 { margin: 0; font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.12; letter-spacing: -.035em; font-weight: 690; }
 .hero h1 span { display: block; }
@@ -45,7 +45,7 @@ a:hover { color: var(--blue-dark); }
 .affiliation { margin: 0; color: var(--muted); }
 .venue { margin: .4rem 0 0; font-weight: 700; }
 .acceptance { display: inline-block; margin: .4rem 0 0; padding: .15rem .6rem; border: 1px solid #dce5ec; border-radius: 999px; color: #526b7e; background: #f5f8fb; font-size: .7rem; font-weight: 550; }
-.resource-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .85rem; text-align: center; }
+.resource-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; margin-top: .85rem; }
 .resource-links a { min-width: 76px; padding: .48rem .86rem; border: 1px solid #b8c9d8; border-radius: 3px; background: var(--paper); font-size: .84rem; font-weight: 650; text-decoration: none; }
 .resource-links a:hover { border-color: var(--blue); background: var(--blue-soft); }
 .summary { max-width: 900px; margin: 1.6rem auto 0; padding-top: 1.3rem; border-top: 1px solid var(--line); color: #43505c; }
@@ -108,7 +108,7 @@ a:hover { color: var(--blue-dark); }
   .nav-links { width: 100%; gap: 1rem; overflow-x: auto; padding-bottom: .15rem; }
   .nav-links a { white-space: nowrap; }
   html { scroll-padding-top: 108px; }
-  .paper-intro { grid-template-columns: minmax(0, 1fr); padding-block: 1.5rem; }
+  .paper-intro { padding-block: 1.5rem; }
   .section { padding: 2.5rem 0; }
   .state-grid, .stat-grid { grid-template-columns: repeat(2, 1fr); }
   .method-groups { grid-template-columns: 1fr; }
