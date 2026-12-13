@@ -72,7 +72,7 @@ async function initPublications() {
     }));
     // The list loads asynchronously, so a direct link may arrive before its target.
     if (publications.some(item => '#' + item.id === location.hash)) {
-      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'center', behavior: 'instant' });
     }
     // Restore the full list before following a news link hidden by a topic filter.
     document.querySelector('#news-list').addEventListener('click', event => {
