@@ -3,8 +3,7 @@
     "id": "msiu-bench-2026", "year": 2026, "featured": true, "category": "multimodal",
     "title": "MSIU-Bench: Evaluating and Improving Multimodal Social Interaction Understanding in Multimodal LLMs",
     "authors": ["Feiyu Du", "Xi He", "Xinpeng Li", "Shijian Deng", "Yapeng Tian", "Weili Wu"],
-    "venue": "arXiv:2611.40245", "status": "Preprint",
-    "description": "Across 4,260 video clips and 24 tasks, MSIU-Bench tests whether multimodal models can track who is speaking, who is being addressed, and how those roles change.",
+    "status": "Preprint",
     "image": "assets/images/publications/msiu-bench.png", "links": {"Project": "https://msiu-bench.lucky-basil-9905.chatgpt.site", "arXiv": "https://arxiv.org/abs/2611.40245"}
   },
   {
@@ -12,7 +11,6 @@
     "title": "Talking to Me or Someone Else? Rethinking Talk-to-Me Detection in Egocentric Videos",
     "authors": ["Feiyu Du", "Xi He", "Jia Li", "Yapeng Tian", "Weili Wu"],
     "venue": "ACM Multimedia (ACM MM)", "status": "Accepted",
-    "description": "Online frame-level Talk-to-Me detection for reasoning about addressees and social interaction in multimodal egocentric video.",
     "image": "assets/images/publications/talk-to-me.png", "links": {"Project": "https://feiyu-du.github.io/Online-TTM/?v=31d1721", "arXiv": "https://arxiv.org/abs/2609.14118", "DOI": "https://doi.org/10.1145/3767308.3836441"}
   },
   {
@@ -55,14 +53,14 @@
     "id": "qjda-2023", "year": 2023, "featured": true, "category": "quantum",
     "title": "Quantum Joint Distribution Adaptation on the Universal Quantum Computer",
     "authors": ["Feiyu Du", "Xi He"], "venue": "IEEE PRAI", "status": "Published",
-    "description": "A quantum formulation of joint distribution adaptation for transfer learning on a universal quantum computer.",
-    "image": "assets/images/publications/paper-placeholder.svg", "links": {}
+    "image": "assets/images/publications/qjda.svg",
+    "imageAlt": "Conceptual illustration of quantum joint distribution adaptation aligning source and target samples by class.",
+    "links": {"Paper": "https://doi.org/10.1109/PRAI59366.2023.10332071"}
   },
   {
     "id": "qksa-2023", "year": 2023, "featured": true, "category": "quantum",
     "title": "Quantum Kernel Subspace Alignment for Unsupervised Domain Adaptation",
     "authors": ["Xi He", "Feiyu Du"], "venue": "CACML", "status": "Published",
-    "description": "A quantum kernel approach to align source and target subspaces for unsupervised domain adaptation.",
     "image": "assets/images/publications/qksa.png", "links": {"Paper": "https://doi.org/10.1145/3590003.3590054"}
   },
   {
@@ -70,7 +68,6 @@
     "title": "Quantum Classifiers for Domain Adaptation",
     "authors": ["Xi He", "Feiyu Du", "Mingyuan Xue", "Xiaogang Du", "Tao Lei", "A. K. Nandi"],
     "venue": "Quantum Information Processing, 22(2):105", "status": "Published",
-    "description": "Quantum classifier designs for domain adaptation using linear-algebra and variational hybrid procedures.",
     "image": "assets/images/publications/quantum-classifiers.jpg", "links": {"Paper": "https://doi.org/10.1007/s11128-023-03846-0", "arXiv": "https://arxiv.org/abs/2110.02808"}
   }
 ]

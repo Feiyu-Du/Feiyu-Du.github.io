@@ -34,19 +34,19 @@ function renderPublications(publications, filter = 'all') {
   }
   const publicationHTML = item => {
     const project = item.featured && item.links?.Project;
+    const imageAlt = item.imageAlt || (!item.image || item.image.includes('paper-placeholder') ? 'Paper figure pending' : 'Figure from ' + item.title);
+    const venue = item.status === 'Under Review' ? '' : item.venue;
     return `
         <article id="${escapeHTML(item.id)}" class="publication ${item.status === 'Under Review' ? 'is-under-review' : ''}">
           ${project
             ? `<a class="publication-image" href="${escapeHTML(project)}" target="_blank" rel="noopener noreferrer" aria-label="Open project page: ${escapeHTML(item.title)}">`
-            : '<div class="publication-image">'}<img src="${escapeHTML(item.image || 'assets/images/publications/paper-placeholder.svg')}" alt="${!item.image || item.image.includes('paper-placeholder') ? 'Paper figure pending' : `Figure from ${escapeHTML(item.title)}`}" width="480" height="300" loading="lazy">${project ? '</a>' : '</div>'}
+            : '<div class="publication-image">'}<img src="${escapeHTML(item.image || 'assets/images/publications/paper-placeholder.svg')}" alt="${escapeHTML(imageAlt)}" width="480" height="300" loading="lazy">${project ? '</a>' : '</div>'}
           <div class="publication-content">
             <h3>${project
               ? `<a class="publication-title-link" href="${escapeHTML(project)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.title)}</a>`
               : escapeHTML(item.title)}</h3>
             <p class="authors">${authorHTML(item.authors)}</p>
-            ${item.status === 'Under Review'
-              ? '<p class="venue"><span class="status under-review">Under Review</span></p>'
-              : `<p class="venue">${escapeHTML(item.venue)}<span class="status ${statusClass(item.status)}">${escapeHTML(item.status)}</span></p>`}
+            <p class="venue">${venue ? `<span>${escapeHTML(venue)}</span>` : ''}<span class="status ${statusClass(item.status)}">${escapeHTML(item.status)}</span></p>
             ${item.description ? `<p class="description">${escapeHTML(item.description)}</p>` : ''}
             ${Object.keys(item.links || {}).length ? `<div class="paper-links">${linksHTML(item.links)}</div>` : ''}
           </div>

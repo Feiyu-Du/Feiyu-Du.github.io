@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="680" height="380" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">Quantum joint distribution adaptation</title>
+  <desc id="desc">Conceptual diagram for the project page. Orange and blue show the source and target domains. The two classes, circles and triangles, are brought into alignment across domains.</desc>
+  <defs>
+    <circle id="point" r="9.5"/>
+    <path id="triangle" d="M0 -12 11 9H-11Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/>
+    <g id="circles" fill="currentColor">
+      <use xlink:href="#point" x="-16" y="-13"/>
+      <use xlink:href="#point" x="12" y="-18"/>
+      <use xlink:href="#point" x="-10" y="15"/>
+      <use xlink:href="#point" x="19" y="10"/>
+    </g>
+    <g id="triangles" fill="currentColor">
+      <use xlink:href="#triangle" x="-18" y="-11"/>
+      <use xlink:href="#triangle" x="12" y="-15"/>
+      <use xlink:href="#triangle" x="-10" y="17"/>
+      <use xlink:href="#triangle" x="21" y="14"/>
+    </g>
+    <marker id="arrow" markerWidth="4.5" markerHeight="4.5" refX="4" refY="2.25" orient="auto">
+      <path d="M0 0 4.5 2.25 0 4.5 1 2.25Z" fill="#495761"/>
+    </marker>
+    <radialGradient id="sphere" cx="32%" cy="27%" r="78%">
+      <stop stop-color="#fff"/>
+      <stop offset=".65" stop-color="#f0f5fa"/>
+      <stop offset="1" stop-color="#d7e5f0"/>
+    </radialGradient>
+  </defs>
+  <rect width="680" height="380" fill="white"/>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="32" text-anchor="middle" fill="#222e38">
+    <text x="99" y="36">Source</text>
+    <text x="99" y="363">Target</text>
+    <text x="331" y="316" font-weight="bold">QJDA</text>
+    <text x="568" y="53">Aligned</text>
+  </g>
+  <g color="#e68a13">
+    <ellipse cx="99" cy="111" rx="90" ry="57" fill="#fff8ec" stroke="#dc922e" stroke-width="3"/>
+    <use xlink:href="#circles" x="61" y="101"/>
+    <use xlink:href="#triangles" x="135" y="121"/>
+  </g>
+  <g color="#236cbb">
+    <ellipse cx="99" cy="269" rx="90" ry="57" fill="#f2f8ff" stroke="#4889ca" stroke-width="3"/>
+    <use xlink:href="#circles" x="62" y="281"/>
+    <use xlink:href="#triangles" x="134" y="257"/>
+  </g>
+  <g fill="none" stroke="#495761" stroke-width="5" marker-end="url(#arrow)">
+    <path d="M193 117Q228 123 246 154"/>
+    <path d="M193 263Q228 257 246 226"/>
+    <path d="M417 190H465"/>
+  </g>
+  <g transform="translate(331 190)" stroke="#415468" fill="none">
+    <circle r="76" fill="url(#sphere)" stroke-width="3.5"/>
+    <path d="M-76 0A76 25 0 0 0 76 0" stroke-width="2.8"/>
+    <path d="M-76 0A76 25 0 0 1 76 0M0 76V-75" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <path d="M0 -75V-104M0 0H65M0 0 -43 48" stroke-width="2.8"/>
+    <path d="M-6 -99 0 -111 6 -99Z" fill="#415468"/>
+    <path d="M0 0 41 -51" stroke="#1e527e" stroke-width="6"/>
+    <path d="M47 -60 42 -36 25 -49Z" stroke="none" fill="#1e527e"/>
+    <circle r="5" fill="#1e527e"/>
+    <text x="45" y="-78" fill="#1e527e" stroke="none" font-family="Georgia, serif" font-size="31" font-style="italic">|ψ⟩</text>
+  </g>
+  <g fill="#f8fafb" stroke="#87939c" stroke-width="2.8" stroke-dasharray="8 6">
+    <ellipse cx="570" cy="133" rx="89" ry="53" transform="rotate(-9 570 133)"/>
+    <ellipse cx="570" cy="273" rx="89" ry="53" transform="rotate(-9 570 273)"/>
+  </g>
+  <g color="#e68a13">
+    <use xlink:href="#point" fill="currentColor" x="516" y="135"/>
+    <use xlink:href="#point" fill="currentColor" x="556" y="111"/>
+    <use xlink:href="#point" fill="currentColor" x="583" y="149"/>
+    <use xlink:href="#point" fill="currentColor" x="615" y="112"/>
+    <use xlink:href="#triangle" fill="currentColor" x="524" y="270"/>
+    <use xlink:href="#triangle" fill="currentColor" x="558" y="296"/>
+    <use xlink:href="#triangle" fill="currentColor" x="588" y="252"/>
+    <use xlink:href="#triangle" fill="currentColor" x="614" y="284"/>
+  </g>
+  <g color="#236cbb">
+    <use xlink:href="#point" fill="currentColor" x="544" y="155"/>
+    <use xlink:href="#point" fill="currentColor" x="569" y="131"/>
+    <use xlink:href="#point" fill="currentColor" x="590" y="104"/>
+    <use xlink:href="#point" fill="currentColor" x="624" y="141"/>
+    <use xlink:href="#triangle" fill="currentColor" x="528" y="299"/>
+    <use xlink:href="#triangle" fill="currentColor" x="557" y="257"/>
+    <use xlink:href="#triangle" fill="currentColor" x="581" y="280"/>
+    <use xlink:href="#triangle" fill="currentColor" x="621" y="251"/>
+  </g>
+</svg>
