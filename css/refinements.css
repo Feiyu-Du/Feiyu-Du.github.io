@@ -12,6 +12,9 @@ body { overflow-x: hidden; }
 }
 .profile-links { gap: 0; }
 .profile-links a { font-size: .84rem; font-weight: 500; }
+@media (min-width: 761px) {
+  .interest-list li { padding-inline: .5rem; }
+}
 .collaboration-note {
   margin: .8rem 0 0;
   color: #b43e3e;
