@@ -40,7 +40,7 @@ Edit `data/news.json` and add a new object at the top:
 
 ### Add a publication
 
-Edit `data/publications.json`. Copy an existing object and update its fields. Use one of `multimodal`, `transfer`, or `quantum` for `category`, keep submissions labeled `Under Review`, and set `image` to a verified paper figure under `assets/images/publications/` or the neutral placeholder.
+Edit `data/publications.json`. Copy an existing object and update its fields. Set `category` to `multimodal` for Multimodal & Vision, `quantum` for Quantum ML, or `all` to show a paper only in All. Keep submissions labeled `Under Review` and set `image` to a verified paper figure under `assets/images/publications/` or the neutral placeholder.
 
 Links are optional and appear only when supplied:
 

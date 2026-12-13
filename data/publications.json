@@ -16,7 +16,7 @@
     "image": "assets/images/publications/talk-to-me.png", "links": {"Project": "https://feiyu-du.github.io/Online-TTM/?v=31d1721", "arXiv": "https://arxiv.org/abs/2609.14118", "DOI": "https://doi.org/10.1145/3767308.3836441"}
   },
   {
-    "id": "calibration-2027", "year": 2027, "category": "transfer",
+    "id": "calibration-2027", "year": 2027, "category": "all",
     "title": "Calibration Is Not Recoverability: A-Priori Certificates for Amortized Simulation-Based Inference",
     "authors": ["Xi He", "Feiyu Du"], "venue": "AAAI 2027 submission", "status": "Under Review", "image": "assets/images/publications/calibration-recoverability.png", "links": {}
   },
@@ -26,7 +26,7 @@
     "authors": ["Xi He", "Feiyu Du"], "venue": "AAAI 2027 submission", "status": "Under Review", "image": "assets/images/publications/feature-interactions.png", "links": {}
   },
   {
-    "id": "gradual-da-2027", "year": 2027, "category": "transfer",
+    "id": "gradual-da-2027", "year": 2027, "category": "all",
     "title": "Path-Length-Aware Gradual Domain Adaptation via Edge-Budgeted Local Drift Control",
     "authors": ["Xi He", "Feiyu Du", "Xiaohan Yu", "Weili Wu"], "venue": "APS Global Physics Summit, 2027", "status": "Accepted", "image": "assets/images/publications/path-length-gda.png", "links": {}
   },
@@ -42,12 +42,12 @@
     "venue": "NeurIPS 2026 · Evaluations & Datasets Track", "status": "Accepted", "image": "assets/images/publications/joint-av-physics.png", "links": {"arXiv": "https://arxiv.org/abs/2605.07061", "Project": "https://zijuncui.com/AV-Phys/"}
   },
   {
-    "id": "fish-2024", "year": 2024, "category": "transfer",
+    "id": "fish-2024", "year": 2024, "category": "multimodal",
     "title": "Fish Target Recognition Method Based on Joint Deep Statistical Feature Alignment",
     "authors": ["Haiyan Wang", "Feiyu Du", "Haiyang Yao", "Xiao Chen"], "venue": "Journal of Shaanxi University of Science & Technology", "status": "Published", "image": "assets/images/publications/fish-target-recognition.png", "links": {}
   },
   {
-    "id": "underwater-2023", "year": 2023, "category": "transfer",
+    "id": "underwater-2023", "year": 2023, "category": "multimodal",
     "title": "Underwater Image Enhancement Algorithm Based on Domain Adaptive Method",
     "authors": ["Feiyu Du", "Haiyan Wang", "Haiyang Yao", "Xiao Chen"], "venue": "Computer and Modernization", "status": "Published", "image": "assets/images/publications/underwater-enhancement.png", "links": {}
   },
